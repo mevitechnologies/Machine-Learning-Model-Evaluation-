@@ -1,0 +1,3941 @@
+<!-- ===================================================== -->
+
+<!-- PART 1 : HERO SECTION + NAVBAR + LEARNING ROADMAP -->
+
+<!-- Bootstrap 5 + Font Awesome + AOS Ready Structure -->
+
+<!-- ===================================================== -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Machine Learning Evaluation Metrics</title>
+
+<!-- Bootstrap -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<!-- AOS -->
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#4f46e5;
+--secondary:#06b6d4;
+--dark:#0f172a;
+--light:#f8fafc;
+--success:#10b981;
+--danger:#ef4444;
+--warning:#f59e0b;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:#f8fafc;
+overflow-x:hidden;
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.navbar{
+background:rgba(15,23,42,.95);
+backdrop-filter:blur(10px);
+}
+
+.nav-link{
+color:white !important;
+margin-left:15px;
+font-weight:500;
+}
+
+.nav-link:hover{
+color:#06b6d4 !important;
+}
+
+/* =========================
+HERO SECTION
+========================= */
+
+.hero{
+position:relative;
+min-height:100vh;
+display:flex;
+align-items:center;
+background:
+linear-gradient(
+135deg,
+#4f46e5,
+#06b6d4
+);
+overflow:hidden;
+color:white;
+}
+
+/* floating circles */
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,.15);
+animation:float 8s infinite ease-in-out;
+}
+
+.circle1{
+width:200px;
+height:200px;
+top:10%;
+left:5%;
+}
+
+.circle2{
+width:150px;
+height:150px;
+right:10%;
+bottom:15%;
+}
+
+.circle3{
+width:100px;
+height:100px;
+top:30%;
+right:30%;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-30px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+/* glass card */
+
+.glass-card{
+
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+
+padding:30px;
+
+border-radius:25px;
+
+box-shadow:
+0 8px 25px rgba(0,0,0,.2);
+
+}
+
+/* buttons */
+
+.btn-custom{
+
+padding:14px 30px;
+
+border-radius:50px;
+
+font-weight:600;
+
+margin-right:10px;
+
+}
+
+/* stat cards */
+
+.stat-card{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+transition:.4s;
+
+box-shadow:
+0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.stat-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.stat-card i{
+
+font-size:2rem;
+
+margin-bottom:15px;
+
+}
+
+/* =========================
+SECTION TITLE
+========================= */
+
+.section-title{
+
+font-size:2.8rem;
+
+font-weight:700;
+
+text-align:center;
+
+margin-bottom:20px;
+
+color:#0f172a;
+
+}
+
+.section-subtitle{
+
+text-align:center;
+
+color:#64748b;
+
+margin-bottom:60px;
+
+}
+
+/* =========================
+ROADMAP SECTION
+========================= */
+
+.roadmap{
+
+padding:100px 0;
+
+background:white;
+
+}
+
+.timeline{
+
+position:relative;
+
+max-width:1200px;
+
+margin:auto;
+
+}
+
+.timeline::before{
+
+content:'';
+
+position:absolute;
+
+left:50%;
+
+top:0;
+
+width:6px;
+
+height:100%;
+
+background:
+linear-gradient(
+to bottom,
+#4f46e5,
+#06b6d4
+);
+
+transform:translateX(-50%);
+
+}
+
+.timeline-item{
+
+padding:20px 50px;
+
+position:relative;
+
+width:50%;
+
+}
+
+.timeline-item.left{
+
+left:0;
+
+}
+
+.timeline-item.right{
+
+left:50%;
+
+}
+
+.timeline-content{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.08);
+
+transition:.4s;
+
+}
+
+.timeline-content:hover{
+
+transform:translateY(-8px);
+
+}
+
+.timeline-dot{
+
+position:absolute;
+
+width:25px;
+
+height:25px;
+
+background:#06b6d4;
+
+border-radius:50%;
+
+top:30px;
+
+right:-13px;
+
+border:4px solid white;
+
+}
+
+.timeline-item.right .timeline-dot{
+
+left:-13px;
+
+}
+
+/* roadmap icon */
+
+.step-icon{
+
+width:70px;
+
+height:70px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+border-radius:50%;
+
+font-size:1.8rem;
+
+color:white;
+
+margin-bottom:15px;
+
+background:
+linear-gradient(
+135deg,
+#4f46e5,
+#06b6d4
+);
+
+}
+
+/* =========================
+FEATURE SECTION
+========================= */
+
+.feature-section{
+
+padding:100px 0;
+
+background:#eef4ff;
+
+}
+
+.feature-card{
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.08);
+
+transition:.4s;
+
+height:100%;
+
+}
+
+.feature-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.feature-card i{
+
+font-size:3rem;
+
+margin-bottom:20px;
+
+color:#4f46e5;
+
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+.timeline::before{
+
+left:20px;
+
+}
+
+.timeline-item{
+
+width:100%;
+padding-left:60px;
+padding-right:20px;
+
+}
+
+.timeline-item.right{
+
+left:0;
+}
+
+.timeline-dot{
+
+left:8px !important;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ========================= -->
+
+<!-- NAVBAR -->
+
+
+
+<!-- ========================= -->
+
+<!-- HERO SECTION -->
+
+<!-- ========================= -->
+
+<section class="hero">
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-7" data-aos="fade-right">
+
+<h1 class="display-2 fw-bold mb-4">
+
+Machine Learning
+Evaluation Metrics
+
+</h1>
+
+<h3 class="mb-4">
+
+Understanding Errors, Bias,
+Variance & Model Performance
+
+</h3>
+
+<p class="lead mb-4">
+
+Learn how machine learning models make mistakes,
+how underfitting and overfitting occur,
+and how professional data scientists evaluate models.
+
+</p>
+
+<a href="#roadmap"
+class="btn btn-light btn-custom">
+
+Start Learning
+
+</a>
+
+<a href="#"
+class="btn btn-outline-light btn-custom">
+
+Explore Metrics
+
+</a>
+
+</div>
+
+<div class="col-lg-5" data-aos="fade-left">
+
+<div class="glass-card">
+
+<h3 class="text-center mb-4">
+
+Why Evaluation Matters?
+
+</h3>
+
+<ul class="fs-5">
+
+<li>Measure Model Quality</li>
+
+<li>Detect Overfitting</li>
+
+<li>Detect Underfitting</li>
+
+<li>Improve Accuracy</li>
+
+<li>Select Best Algorithm</li>
+
+<li>Increase Generalization</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- STATISTICS CARDS -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<i class="fas fa-bullseye text-primary"></i>
+
+<h2>Accuracy</h2>
+
+<p>Overall Correctness</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<i class="fas fa-crosshairs text-success"></i>
+
+<h2>Precision</h2>
+
+<p>Correct Positives</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<i class="fas fa-search text-danger"></i>
+
+<h2>Recall</h2>
+
+<p>Find All Positives</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<i class="fas fa-chart-line text-warning"></i>
+
+<h2>F1 Score</h2>
+
+<p>Balanced Metric</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- LEARNING ROADMAP -->
+
+<!-- ========================= -->
+
+<section class="roadmap" id="roadmap">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Learning Roadmap
+
+</h2>
+
+<p class="section-subtitle">
+
+Topics Covered in this Module
+
+</p>
+
+<div class="timeline">
+
+<div class="timeline-item left">
+
+<div class="timeline-content">
+
+<div class="step-icon">
+<i class="fas fa-exclamation"></i>
+</div>
+
+<h4>Error</h4>
+
+<p>
+Understand actual values,
+predicted values,
+and model mistakes.
+</p>
+
+</div>
+
+<div class="timeline-dot"></div>
+
+</div>
+
+<div class="timeline-item right">
+
+<div class="timeline-content">
+
+<div class="step-icon">
+<i class="fas fa-bullseye"></i>
+</div>
+
+<h4>Bias</h4>
+
+<p>
+Wrong assumptions causing
+underfitting.
+</p>
+
+</div>
+
+<div class="timeline-dot"></div>
+
+</div>
+
+<div class="timeline-item left">
+
+<div class="timeline-content">
+
+<div class="step-icon">
+<i class="fas fa-chart-line"></i>
+</div>
+
+<h4>Variance</h4>
+
+<p>
+Learning noise and
+overfitting.
+</p>
+
+</div>
+
+<div class="timeline-dot"></div>
+
+</div>
+
+<div class="timeline-item right">
+
+<div class="timeline-content">
+
+<div class="step-icon">
+<i class="fas fa-minus-circle"></i>
+</div>
+
+<h4>Underfitting</h4>
+
+<p>
+Model too simple.
+</p>
+
+</div>
+
+<div class="timeline-dot"></div>
+
+</div>
+
+<div class="timeline-item left">
+
+<div class="timeline-content">
+
+<div class="step-icon">
+<i class="fas fa-project-diagram"></i>
+</div>
+
+<h4>Overfitting</h4>
+
+<p>
+Model too complex.
+</p>
+
+</div>
+
+<div class="timeline-dot"></div>
+
+</div>
+
+<div class="timeline-item right">
+
+<div class="timeline-content">
+
+<div class="step-icon">
+<i class="fas fa-balance-scale"></i>
+</div>
+
+<h4>Tradeoff</h4>
+
+<p>
+Find the optimal model.
+</p>
+
+</div>
+
+<div class="timeline-dot"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ===================================================== -->
+
+<!-- PART 2 -->
+
+<!-- UNDERSTANDING ERROR -->
+
+<!-- BIAS -->
+
+<!-- VARIANCE -->
+
+<!-- UNDERFITTING -->
+
+<!-- OVERFITTING -->
+
+<!-- Add Below Part 1 -->
+
+<!-- ===================================================== -->
+
+<!-- ========================= -->
+
+<!-- UNDERSTANDING ERROR -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light" id="error-section">
+
+<div class="container">
+
+<h2 class="section-title">
+Understanding Error
+</h2>
+
+<p class="section-subtitle">
+Every Machine Learning model makes mistakes. These mistakes are called Errors.
+</p>
+
+<div class="row align-items-center">
+
+<div class="col-lg-6" data-aos="fade-right">
+
+<div class="feature-card">
+
+<h3 class="mb-4">
+What is Error?
+</h3>
+
+<p class="fs-5">
+Error is the difference between the Actual Value and the Predicted Value.
+</p>
+
+<div class="formula-box mt-4">
+
+<h4 class="text-success">
+Error = Actual Value − Predicted Value
+</h4>
+
+</div>
+
+<br>
+
+<table class="table table-bordered table-hover">
+
+<tr class="table-primary">
+<th>Actual Marks</th>
+<th>Predicted Marks</th>
+<th>Error</th>
+</tr>
+
+<tr>
+<td>80</td>
+<td>75</td>
+<td>5</td>
+</tr>
+
+<tr>
+<td>90</td>
+<td>85</td>
+<td>5</td>
+</tr>
+
+<tr>
+<td>70</td>
+<td>78</td>
+<td>-8</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="col-lg-6" data-aos="fade-left">
+
+<div class="feature-card">
+
+<h3>
+Interactive Error Calculator
+</h3>
+
+<br>
+
+<input type="number"
+id="actual"
+class="form-control mb-3"
+placeholder="Enter Actual Value">
+
+<input type="number"
+id="predicted"
+class="form-control mb-3"
+placeholder="Enter Predicted Value">
+
+<button
+class="btn btn-primary w-100"
+onclick="calculateError()">
+
+Calculate Error
+
+</button>
+
+<h3 class="mt-4 text-success text-center"
+id="errorResult">
+
+Result Appears Here
+
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- BIAS SECTION -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title text-danger">
+Understanding Bias
+</h2>
+
+<p class="section-subtitle">
+Bias occurs when the model is too simple and makes wrong assumptions.
+</p>
+
+<div class="row">
+
+<div class="col-lg-6" data-aos="zoom-in">
+
+<div class="card shadow-lg border-0 h-100">
+
+<div class="card-body p-5">
+
+<div class="text-center">
+
+<i class="fas fa-bullseye text-danger fa-5x"></i>
+
+</div>
+
+<h3 class="mt-4">
+What is Bias?
+</h3>
+
+<p>
+Bias is the error caused by incorrect assumptions in the learning algorithm.
+</p>
+
+<ul>
+
+<li>Model is too simple</li>
+
+<li>Cannot learn real patterns</li>
+
+<li>Produces poor predictions</li>
+
+<li>Causes Underfitting</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6" data-aos="zoom-in">
+
+<div class="card shadow-lg border-0 h-100">
+
+<div class="card-body p-5">
+
+<h3>
+Student Exam Example
+</h3>
+
+<p class="fs-5">
+
+A student studies only one chapter and assumes:
+
+</p>
+
+<div class="alert alert-danger">
+
+"All exam questions will come from this chapter."
+
+</div>
+
+<p>
+
+Exam contains questions from many chapters.
+
+</p>
+
+<h4 class="text-danger">
+
+Result:
+Poor Marks
+
+</h4>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- UNDERFITTING -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-danger-subtle">
+
+<div class="container">
+
+<h2 class="section-title">
+Underfitting
+</h2>
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<div class="feature-card">
+
+<h3 class="text-danger">
+High Bias = Underfitting
+</h3>
+
+<p>
+
+Model fails to learn patterns from training data.
+
+</p>
+
+<ul>
+
+<li>Too Simple</li>
+
+<li>High Training Error</li>
+
+<li>High Testing Error</li>
+
+<li>Poor Accuracy</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="feature-card">
+
+<h3>
+Machine Learning Example
+</h3>
+
+<pre>
+y = x²
+
+Using
+
+Linear Regression
+
+y = mx + c
+</pre>
+
+<p>
+
+Straight line cannot fit a curve.
+
+</p>
+
+<h4 class="text-danger">
+Underfitting Occurs
+</h4>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- VARIANCE -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title text-primary">
+Understanding Variance
+</h2>
+
+<p class="section-subtitle">
+Variance occurs when the model learns noise and memorizes data.
+</p>
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<div class="card shadow-lg border-0 h-100">
+
+<div class="card-body p-5">
+
+<div class="text-center">
+
+<i class="fas fa-chart-line text-primary fa-5x"></i>
+
+</div>
+
+<h3 class="mt-4">
+What is Variance?
+</h3>
+
+<p>
+
+Variance occurs when a model becomes too complex.
+
+</p>
+
+<ul>
+
+<li>Learns Noise</li>
+
+<li>Memorizes Data</li>
+
+<li>Fails on New Data</li>
+
+<li>Causes Overfitting</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card shadow-lg border-0 h-100">
+
+<div class="card-body p-5">
+
+<h3>
+Student Example
+</h3>
+
+<p>
+
+Student memorizes all homework answers.
+
+</p>
+
+<div class="alert alert-primary">
+
+Learns answers but not concepts.
+
+</div>
+
+<p>
+
+Exam contains new questions.
+
+</p>
+
+<h4 class="text-primary">
+
+Result:
+Poor Performance
+
+</h4>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- OVERFITTING -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-primary-subtle">
+
+<div class="container">
+
+<h2 class="section-title">
+Overfitting
+</h2>
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<div class="feature-card">
+
+<h3 class="text-primary">
+
+High Variance = Overfitting
+
+</h3>
+
+<p>
+
+Model memorizes training data instead of learning patterns.
+
+</p>
+
+<ul>
+
+<li>Low Training Error</li>
+
+<li>High Testing Error</li>
+
+<li>Too Complex</li>
+
+<li>Poor Generalization</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="feature-card">
+
+<h3>
+Machine Learning Example
+</h3>
+
+<pre>
+Decision Tree
+
+Depth = 50
+</pre>
+
+<p>
+
+Model memorizes every record.
+
+</p>
+
+<div class="alert alert-primary">
+
+Training Accuracy = 100%
+
+Testing Accuracy = Low
+
+</div>
+
+<h4 class="text-primary">
+
+Overfitting Occurs
+
+</h4>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- BIAS VS VARIANCE -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Bias vs Variance Comparison
+</h2>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover">
+
+<tr class="table-dark">
+
+<th>Feature</th>
+<th>Bias</th>
+<th>Variance</th>
+
+</tr>
+
+<tr>
+
+<td>Meaning</td>
+
+<td>Wrong Assumptions</td>
+
+<td>Learning Noise</td>
+
+</tr>
+
+<tr>
+
+<td>Problem</td>
+
+<td>Underfitting</td>
+
+<td>Overfitting</td>
+
+</tr>
+
+<tr>
+
+<td>Model</td>
+
+<td>Too Simple</td>
+
+<td>Too Complex</td>
+
+</tr>
+
+<tr>
+
+<td>Training Error</td>
+
+<td>High</td>
+
+<td>Low</td>
+
+</tr>
+
+<tr>
+
+<td>Testing Error</td>
+
+<td>High</td>
+
+<td>High</td>
+
+</tr>
+
+<tr>
+
+<td>Example</td>
+
+<td>Linear Regression on Curve</td>
+
+<td>Deep Decision Tree</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- QUICK REVISION -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-dark text-white">
+
+<div class="container">
+
+<h2 class="text-center mb-5">
+Quick Revision
+</h2>
+
+<div class="row text-center">
+
+<div class="col-md-3">
+
+<h4 class="text-warning">
+Error
+</h4>
+
+<p>
+Difference between Actual and Predicted Value
+</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h4 class="text-danger">
+Bias
+</h4>
+
+<p>
+Too Simple → Underfitting
+</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h4 class="text-info">
+Variance
+</h4>
+
+<p>
+Too Complex → Overfitting
+</p>
+
+</div>
+
+<div class="col-md-3">
+
+<h4 class="text-success">
+Goal
+</h4>
+
+<p>
+Learn Pattern, Not Noise
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ===================================================== -->
+
+<!-- PART 3 -->
+
+<!-- DARTBOARD VISUALIZATION -->
+
+<!-- BIAS-VARIANCE TRADEOFF -->
+
+<!-- MODEL COMPLEXITY -->
+
+<!-- CHART.JS VISUALIZATIONS -->
+
+<!-- REAL WORLD EXAMPLES -->
+
+<!-- INTERVIEW QUESTIONS -->
+
+<!-- ===================================================== -->
+
+<style>
+
+/* =====================================
+PART 3 STYLES
+===================================== */
+
+.dart-board{
+width:280px;
+height:280px;
+border-radius:50%;
+margin:auto;
+position:relative;
+background:
+radial-gradient(circle,
+#ffffff 0%,
+#ffffff 15%,
+#ef4444 15%,
+#ef4444 30%,
+#ffffff 30%,
+#ffffff 45%,
+#3b82f6 45%,
+#3b82f6 60%,
+#ffffff 60%,
+#ffffff 75%);
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.dot{
+position:absolute;
+width:12px;
+height:12px;
+background:#111;
+border-radius:50%;
+}
+
+.metric-box{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+height:100%;
+transition:.4s;
+}
+
+.metric-box:hover{
+transform:translateY(-10px);
+}
+
+.interview-card{
+border-left:5px solid #4f46e5;
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.highlight-card{
+background:linear-gradient(
+135deg,
+#4f46e5,
+#06b6d4
+);
+color:white;
+padding:40px;
+border-radius:25px;
+}
+
+</style>
+
+<!-- ========================= -->
+
+<!-- DARTBOARD VISUALIZATION -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+Bias & Variance Dartboard Visualization
+</h2>
+
+<p class="section-subtitle">
+The Dartboard Analogy is one of the easiest ways to understand Bias and Variance.
+</p>
+
+<div class="row g-4">
+
+<!-- HIGH BIAS -->
+
+<div class="col-lg-3">
+
+<div class="metric-box text-center">
+
+<h4 class="text-danger">
+High Bias
+</h4>
+
+<div class="dart-board mt-4">
+
+<div class="dot" style="top:40px;left:50px;"></div>
+<div class="dot" style="top:60px;left:60px;"></div>
+<div class="dot" style="top:80px;left:50px;"></div>
+<div class="dot" style="top:70px;left:40px;"></div>
+
+</div>
+
+<p class="mt-4">
+
+Predictions are grouped together but far from the target.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- HIGH VARIANCE -->
+
+<div class="col-lg-3">
+
+<div class="metric-box text-center">
+
+<h4 class="text-primary">
+High Variance
+</h4>
+
+<div class="dart-board mt-4">
+
+<div class="dot" style="top:20px;left:40px;"></div>
+<div class="dot" style="top:180px;left:220px;"></div>
+<div class="dot" style="top:120px;left:60px;"></div>
+<div class="dot" style="top:50px;left:200px;"></div>
+
+</div>
+
+<p class="mt-4">
+
+Predictions are spread everywhere.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- LOW BIAS -->
+
+<div class="col-lg-3">
+
+<div class="metric-box text-center">
+
+<h4 class="text-success">
+Low Bias
+</h4>
+
+<div class="dart-board mt-4">
+
+<div class="dot" style="top:125px;left:135px;"></div>
+<div class="dot" style="top:140px;left:120px;"></div>
+<div class="dot" style="top:150px;left:145px;"></div>
+<div class="dot" style="top:120px;left:150px;"></div>
+
+</div>
+
+<p class="mt-4">
+
+Predictions are close to actual value.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- IDEAL -->
+
+<div class="col-lg-3">
+
+<div class="metric-box text-center">
+
+<h4 class="text-warning">
+Ideal Model
+</h4>
+
+<div class="dart-board mt-4">
+
+<div class="dot" style="top:135px;left:135px;"></div>
+<div class="dot" style="top:130px;left:145px;"></div>
+<div class="dot" style="top:145px;left:130px;"></div>
+<div class="dot" style="top:140px;left:145px;"></div>
+
+</div>
+
+<p class="mt-4">
+
+Accurate and Consistent Predictions.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- MODEL COMPLEXITY -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Model Complexity
+</h2>
+
+<p class="section-subtitle">
+Understanding how complexity affects learning.
+</p>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="metric-box text-center">
+
+<i class="fas fa-minus-circle fa-4x text-danger mb-4"></i>
+
+<h3>Simple Model</h3>
+
+<h5 class="text-danger">
+High Bias
+</h5>
+
+<ul class="text-start">
+
+<li>Too Few Features</li>
+<li>Cannot Learn Pattern</li>
+<li>Underfitting</li>
+<li>Poor Accuracy</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="metric-box text-center">
+
+<i class="fas fa-balance-scale fa-4x text-success mb-4"></i>
+
+<h3>Balanced Model</h3>
+
+<h5 class="text-success">
+Optimal Model
+</h5>
+
+<ul class="text-start">
+
+<li>Good Generalization</li>
+<li>Captures Pattern</li>
+<li>High Accuracy</li>
+<li>Best Performance</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="metric-box text-center">
+
+<i class="fas fa-project-diagram fa-4x text-primary mb-4"></i>
+
+<h3>Complex Model</h3>
+
+<h5 class="text-primary">
+High Variance
+</h5>
+
+<ul class="text-start">
+
+<li>Memorizes Data</li>
+<li>Learns Noise</li>
+<li>Overfitting</li>
+<li>Poor Generalization</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- BIAS VARIANCE TRADEOFF -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+Bias-Variance Tradeoff
+</h2>
+
+<p class="section-subtitle">
+Finding the Sweet Spot Between Underfitting and Overfitting
+</p>
+
+<div class="row">
+
+<div class="col-lg-10 mx-auto">
+
+<div class="metric-box">
+
+<canvas id="tradeoffChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- REAL WORLD EXAMPLES -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Real Machine Learning Examples
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+
+<div class="metric-box">
+
+<h3 class="text-danger">
+
+Linear Regression on Curve Data
+
+</h3>
+
+<p>
+
+Dataset:
+
+y = x²
+
+</p>
+
+<p>
+
+Linear Regression can only draw a straight line.
+
+</p>
+
+<div class="alert alert-danger">
+
+Result:
+Underfitting
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="metric-box">
+
+<h3 class="text-primary">
+
+Deep Decision Tree
+
+</h3>
+
+<p>
+
+Tree Depth = 50
+
+</p>
+
+<p>
+
+Memorizes every record.
+
+</p>
+
+<div class="alert alert-primary">
+
+Result:
+Overfitting
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="metric-box">
+
+<h3 class="text-warning">
+
+Polynomial Degree = 15
+
+</h3>
+
+<p>
+
+Curve passes through every point.
+
+</p>
+
+<div class="alert alert-warning">
+
+Learns Noise
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="metric-box">
+
+<h3 class="text-success">
+
+Polynomial Degree = 2
+
+</h3>
+
+<p>
+
+Captures actual trend.
+
+</p>
+
+<div class="alert alert-success">
+
+Good Generalization
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- INTERVIEW QUESTIONS -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+Interview Questions
+</h2>
+
+<div class="accordion" id="interviewAccordion">
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button"
+data-bs-toggle="collapse"
+data-bs-target="#q1">
+
+What is Bias?
+
+</button>
+
+</h2>
+
+<div id="q1"
+class="accordion-collapse collapse show">
+
+<div class="accordion-body">
+
+Bias is the error caused due to overly simplified assumptions in a model, leading to underfitting.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+data-bs-toggle="collapse"
+data-bs-target="#q2">
+
+What is Variance?
+
+</button>
+
+</h2>
+
+<div id="q2"
+class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Variance is the error caused when a model learns noise from training data, leading to overfitting.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+data-bs-toggle="collapse"
+data-bs-target="#q3">
+
+Difference Between Underfitting and Overfitting?
+
+</button>
+
+</h2>
+
+<div id="q3"
+class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Underfitting occurs when the model is too simple.
+Overfitting occurs when the model is too complex.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+data-bs-toggle="collapse"
+data-bs-target="#q4">
+
+How Can We Reduce Overfitting?
+
+</button>
+
+</h2>
+
+<div id="q4"
+class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Pruning, Regularization, Dropout, More Data, Cross Validation.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- SUMMARY SECTION -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="highlight-card text-center">
+
+<h2>
+Key Takeaway
+</h2>
+
+<h4 class="mt-4">
+
+# High Bias
+
+Underfitting
+
+</h4>
+
+<h4>
+
+# High Variance
+
+Overfitting
+
+</h4>
+
+<h4>
+
+# Balanced Complexity
+
+Best Model
+
+</h4>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- CHART JS -->
+
+<!-- ========================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+new Chart(
+document.getElementById('tradeoffChart'),
+{
+type:'line',
+
+data:{
+labels:[
+'Very Low',
+'Low',
+'Medium',
+'High',
+'Very High'
+],
+
+datasets:[
+
+{
+label:'Training Error',
+
+data:[
+90,
+65,
+40,
+15,
+5
+],
+
+borderWidth:4,
+tension:.4
+},
+
+{
+label:'Validation Error',
+
+data:[
+95,
+60,
+25,
+45,
+85
+],
+
+borderWidth:4,
+tension:.4
+}
+
+]
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+legend:{
+position:'top'
+}
+}
+
+}
+
+});
+
+</script>
+<!-- ===================================================== -->
+
+<!-- PART 4 -->
+
+<!-- CONFUSION MATRIX -->
+
+<!-- ACCURACY -->
+
+<!-- PRECISION -->
+
+<!-- RECALL -->
+
+<!-- F1 SCORE -->
+
+<!-- ROC CURVE -->
+
+<!-- AUC -->
+
+<!-- INTERACTIVE CALCULATOR -->
+
+<!-- MINI QUIZ -->
+
+<!-- ===================================================== -->
+
+<style>
+
+/* =====================================
+PART 4 STYLES
+===================================== */
+
+.metric-card{
+background:#fff;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+height:100%;
+transition:.4s;
+}
+
+.metric-card:hover{
+transform:translateY(-8px);
+}
+
+.metric-icon{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.confusion-cell{
+padding:40px;
+font-size:1.4rem;
+font-weight:bold;
+text-align:center;
+color:white;
+}
+
+.tp{background:#22c55e;}
+.tn{background:#3b82f6;}
+.fp{background:#ef4444;}
+.fn{background:#f59e0b;}
+
+.formula-box{
+background:#111827;
+color:#22c55e;
+padding:20px;
+border-radius:15px;
+font-family:monospace;
+font-size:1.1rem;
+margin-top:15px;
+}
+
+.result-box{
+background:#4f46e5;
+color:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+margin-top:20px;
+}
+
+.quiz-option{
+cursor:pointer;
+padding:15px;
+margin:10px 0;
+border:2px solid #ddd;
+border-radius:10px;
+transition:.3s;
+}
+
+.quiz-option:hover{
+background:#eef2ff;
+border-color:#4f46e5;
+}
+
+.correct{
+background:#dcfce7 !important;
+border-color:#22c55e !important;
+}
+
+.wrong{
+background:#fee2e2 !important;
+border-color:#ef4444 !important;
+}
+
+</style>
+
+<!-- ========================= -->
+
+<!-- CONFUSION MATRIX -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+Confusion Matrix
+</h2>
+
+<p class="section-subtitle">
+The foundation of Classification Evaluation Metrics
+</p>
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<table class="table table-bordered text-center">
+
+<tr>
+<th></th>
+<th>Predicted Positive</th>
+<th>Predicted Negative</th>
+</tr>
+
+<tr>
+<th>Actual Positive</th>
+<td class="tp confusion-cell">
+TP<br>
+(True Positive)
+</td>
+
+<td class="fn confusion-cell">
+FN<br>
+(False Negative)
+</td>
+</tr>
+
+<tr>
+<th>Actual Negative</th>
+
+<td class="fp confusion-cell">
+FP<br>
+(False Positive)
+</td>
+
+<td class="tn confusion-cell">
+TN<br>
+(True Negative)
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="row mt-5 g-4">
+
+<div class="col-md-3">
+
+<div class="metric-card">
+
+<h4 class="text-success">
+TP
+</h4>
+
+<p>
+Actual Positive and Predicted Positive.
+</p>
+
+<p>
+Cancer Patient correctly detected.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="metric-card">
+
+<h4 class="text-primary">
+TN
+</h4>
+
+<p>
+Actual Negative and Predicted Negative.
+</p>
+
+<p>
+Healthy Person correctly identified.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="metric-card">
+
+<h4 class="text-danger">
+FP
+</h4>
+
+<p>
+Actual Negative but Predicted Positive.
+</p>
+
+<p>
+Healthy Person wrongly classified as Cancer.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="metric-card">
+
+<h4 class="text-warning">
+FN
+</h4>
+
+<p>
+Actual Positive but Predicted Negative.
+</p>
+
+<p>
+Cancer Patient missed by model.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- ACCURACY -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Accuracy
+</h2>
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<div class="metric-card">
+
+<h3>
+What is Accuracy?
+</h3>
+
+<p>
+Percentage of total correct predictions.
+</p>
+
+<div class="formula-box">
+
+Accuracy =
+(TP + TN)
+
+---
+
+TP + TN + FP + FN
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="metric-card">
+
+<h3>
+Example
+</h3>
+
+<p>
+
+TP = 40
+
+TN = 35
+
+FP = 10
+
+FN = 15
+
+</p>
+
+<div class="alert alert-success">
+
+Accuracy = 75%
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- PRECISION -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+Precision
+</h2>
+
+<div class="metric-card">
+
+<h4>
+When model predicts Positive,
+how often is it correct?
+</h4>
+
+<div class="formula-box">
+
+Precision =
+
+TP
+
+---
+
+TP + FP
+
+</div>
+
+<br>
+
+<p>
+
+Spam Email Example:
+
+Out of 100 emails predicted as spam,
+80 were actually spam.
+
+</p>
+
+<div class="alert alert-primary">
+
+Precision = 80%
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- RECALL -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Recall (Sensitivity)
+</h2>
+
+<div class="metric-card">
+
+<h4>
+Out of all actual positives,
+how many did the model find?
+</h4>
+
+<div class="formula-box">
+
+Recall =
+
+TP
+
+---
+
+TP + FN
+
+</div>
+
+<br>
+
+<p>
+
+Cancer Detection Example
+
+100 Cancer Patients
+
+Model Finds 90
+
+</p>
+
+<div class="alert alert-success">
+
+Recall = 90%
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- F1 SCORE -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+F1 Score
+</h2>
+
+<div class="metric-card">
+
+<h4>
+Balance Between Precision and Recall
+</h4>
+
+<div class="formula-box">
+
+F1 Score =
+
+2 × Precision × Recall
+
+---
+
+Precision + Recall
+
+</div>
+
+<br>
+
+<p>
+
+Used when classes are imbalanced.
+
+</p>
+
+<div class="alert alert-warning">
+
+Good balance between Precision and Recall
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- ROC CURVE -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+ROC Curve
+</h2>
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<div class="metric-card">
+
+<h4>
+ROC = Receiver Operating Characteristic
+</h4>
+
+<ul>
+
+<li>Y Axis → True Positive Rate</li>
+
+<li>X Axis → False Positive Rate</li>
+
+<li>Higher Curve = Better Model</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="metric-card">
+
+<canvas id="rocChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- AUC -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+AUC Score
+</h2>
+
+<div class="metric-card">
+
+<h4>
+Area Under ROC Curve
+</h4>
+
+<table class="table table-bordered">
+
+<tr>
+<th>AUC</th>
+<th>Performance</th>
+</tr>
+
+<tr>
+<td>1.0</td>
+<td>Perfect</td>
+</tr>
+
+<tr>
+<td>0.9+</td>
+<td>Excellent</td>
+</tr>
+
+<tr>
+<td>0.8+</td>
+<td>Good</td>
+</tr>
+
+<tr>
+<td>0.7+</td>
+<td>Fair</td>
+</tr>
+
+<tr>
+<td>0.5</td>
+<td>Random Guess</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- METRIC CALCULATOR -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Metric Calculator
+</h2>
+
+<div class="metric-card">
+
+<div class="row">
+
+<div class="col-md-3">
+
+<input type="number"
+id="tp"
+class="form-control"
+placeholder="TP">
+
+</div>
+
+<div class="col-md-3">
+
+<input type="number"
+id="tn"
+class="form-control"
+placeholder="TN">
+
+</div>
+
+<div class="col-md-3">
+
+<input type="number"
+id="fp"
+class="form-control"
+placeholder="FP">
+
+</div>
+
+<div class="col-md-3">
+
+<input type="number"
+id="fn"
+class="form-control"
+placeholder="FN">
+
+</div>
+
+</div>
+
+<button
+class="btn btn-primary mt-4"
+onclick="calculateMetrics()">
+
+Calculate Metrics
+
+</button>
+
+<div class="result-box"
+id="resultBox">
+
+Results Will Appear Here
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- MINI QUIZ -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+Mini Quiz
+</h2>
+
+<div class="metric-card">
+
+<h4>
+Which metric is most important for Cancer Detection?
+</h4>
+
+<div class="quiz-option" onclick="checkAnswer(this,false)">
+Accuracy
+</div>
+
+<div class="quiz-option" onclick="checkAnswer(this,true)">
+Recall
+</div>
+
+<div class="quiz-option" onclick="checkAnswer(this,false)">
+Precision
+</div>
+
+<div class="quiz-option" onclick="checkAnswer(this,false)">
+AUC
+</div>
+
+<h3 class="mt-4" id="quizResult"></h3>
+
+</div>
+
+</div>
+
+</section>
+<!-- ===================================================== -->
+
+<!-- PART 5 -->
+
+<!-- REGRESSION METRICS -->
+
+<!-- MAE -->
+
+<!-- MSE -->
+
+<!-- RMSE -->
+
+<!-- R² SCORE -->
+
+<!-- REGRESSION CALCULATOR -->
+
+<!-- CLASSIFICATION VS REGRESSION -->
+
+<!-- FINAL REVISION DASHBOARD -->
+
+<!-- ===================================================== -->
+
+<style>
+
+/* ==========================================
+PART 5 CUSTOM STYLES
+========================================== */
+
+.reg-card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+height:100%;
+transition:.4s;
+}
+
+.reg-card:hover{
+transform:translateY(-8px);
+}
+
+.metric-badge{
+padding:8px 18px;
+border-radius:30px;
+font-size:14px;
+font-weight:600;
+}
+
+.metric-formula{
+background:#111827;
+color:#22c55e;
+padding:20px;
+border-radius:15px;
+font-family:monospace;
+font-size:1.1rem;
+margin-top:15px;
+overflow:auto;
+}
+
+.dashboard-card{
+background:linear-gradient(135deg,#4f46e5,#06b6d4);
+color:white;
+padding:30px;
+border-radius:25px;
+text-align:center;
+}
+
+.compare-table td,
+.compare-table th{
+padding:15px;
+}
+
+.final-revision{
+background:#0f172a;
+color:white;
+padding:60px 40px;
+border-radius:25px;
+}
+
+</style>
+
+<!-- ========================= -->
+
+<!-- REGRESSION METRICS HERO -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+Regression Evaluation Metrics
+</h2>
+
+<p class="section-subtitle">
+Used when the target variable is continuous (numbers).
+</p>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h3>MAE</h3>
+<p>Average Error</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h3>MSE</h3>
+<p>Squared Error</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h3>RMSE</h3>
+<p>Root Error</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h3>R²</h3>
+<p>Model Fit</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- MAE -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<div class="reg-card">
+
+<span class="badge bg-success metric-badge">
+MAE
+</span>
+
+<h3 class="mt-3">
+Mean Absolute Error
+</h3>
+
+<p>
+Average of absolute prediction errors.
+</p>
+
+<div class="metric-formula">
+
+MAE = Σ |Actual − Predicted|
+---------------------
+n
+
+</div>
+
+<p class="mt-3">
+
+Example:
+
+Actual = [100,120,150]
+
+Predicted = [90,125,145]
+
+Errors = [10,5,5]
+
+MAE = (10+5+5)/3
+
+MAE = 6.67
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="alert alert-success p-4">
+
+<h4>Interpretation</h4>
+
+<p>
+
+On average, the model is making an error of 6.67 units.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- MSE -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<div class="reg-card">
+
+<span class="badge bg-danger metric-badge">
+MSE
+</span>
+
+<h3 class="mt-3">
+Mean Squared Error
+</h3>
+
+<p>
+
+Squares the error before averaging.
+
+</p>
+
+<div class="metric-formula">
+
+MSE = Σ (Actual − Predicted)²
+-----------------------
+n
+
+</div>
+
+<p class="mt-3">
+
+Errors = [10,5,5]
+
+Squared Errors
+
+100,25,25
+
+MSE = 150 / 3
+
+MSE = 50
+
+</p>
+
+<div class="alert alert-danger">
+
+Large mistakes are penalized heavily.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- RMSE -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="reg-card">
+
+<span class="badge bg-primary metric-badge">
+RMSE
+</span>
+
+<h3 class="mt-3">
+Root Mean Squared Error
+</h3>
+
+<p>
+
+Square root of MSE.
+
+</p>
+
+<div class="metric-formula">
+
+RMSE = √MSE
+
+</div>
+
+<p>
+
+RMSE = √50
+
+RMSE = 7.07
+
+</p>
+
+<div class="alert alert-primary">
+
+Most widely used regression metric.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- R² SCORE -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<div class="reg-card">
+
+<span class="badge bg-warning text-dark metric-badge">
+R² SCORE
+</span>
+
+<h3 class="mt-3">
+Coefficient of Determination
+</h3>
+
+<p>
+
+Measures how well the model explains variance in the data.
+
+</p>
+
+<div class="metric-formula">
+
+R² = 1 − (SSR / SST)
+
+</div>
+
+<p>
+
+Example:
+
+R² = 0.92
+
+</p>
+
+<div class="alert alert-warning">
+
+92% of the variation is explained by the model.
+
+</div>
+
+<table class="table table-bordered mt-4">
+
+<tr>
+<th>R²</th>
+<th>Meaning</th>
+</tr>
+
+<tr>
+<td>1.0</td>
+<td>Perfect</td>
+</tr>
+
+<tr>
+<td>0.9+</td>
+<td>Excellent</td>
+</tr>
+
+<tr>
+<td>0.8+</td>
+<td>Good</td>
+</tr>
+
+<tr>
+<td>0.5+</td>
+<td>Average</td>
+</tr>
+
+<tr>
+<td>0</td>
+<td>No Learning</td>
+</tr>
+
+<tr>
+<td>&lt; 0</td>
+<td>Worse than Guessing</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- INTERACTIVE CALCULATOR -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Regression Metric Calculator
+</h2>
+
+<div class="reg-card">
+
+<p>
+
+Enter Actual and Predicted values separated by commas.
+
+</p>
+
+<input
+type="text"
+id="actualValues"
+class="form-control mb-3"
+placeholder="100,120,150">
+
+<input
+type="text"
+id="predictedValues"
+class="form-control mb-3"
+placeholder="90,125,145">
+
+<button
+class="btn btn-primary"
+onclick="calculateRegression()">
+
+Calculate Metrics
+
+</button>
+
+<div id="regressionResult"
+class="alert alert-info mt-4">
+
+Results will appear here
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- CLASSIFICATION VS REGRESSION -->
+
+<!-- ========================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+Classification vs Regression
+</h2>
+
+<table class="table table-bordered compare-table">
+
+<tr class="table-dark">
+
+<th>Feature</th>
+
+<th>Classification</th>
+
+<th>Regression</th>
+
+</tr>
+
+<tr>
+
+<td>Output</td>
+
+<td>Category</td>
+
+<td>Numeric Value</td>
+
+</tr>
+
+<tr>
+
+<td>Example</td>
+
+<td>Pass / Fail</td>
+
+<td>Salary Prediction</td>
+
+</tr>
+
+<tr>
+
+<td>Metrics</td>
+
+<td>Accuracy, Precision, Recall</td>
+
+<td>MAE, MSE, RMSE, R²</td>
+
+</tr>
+
+<tr>
+
+<td>Algorithms</td>
+
+<td>Logistic Regression, SVM</td>
+
+<td>Linear Regression</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- MODEL EVALUATION DASHBOARD -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Complete Model Evaluation Dashboard
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h4>Accuracy</h4>
+
+<p>Classification</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h4>Precision</h4>
+
+<p>Classification</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h4>Recall</h4>
+
+<p>Classification</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h4>F1 Score</h4>
+
+<p>Classification</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h4>ROC-AUC</h4>
+
+<p>Classification</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h4>MAE</h4>
+
+<p>Regression</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h4>RMSE</h4>
+
+<p>Regression</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="dashboard-card">
+
+<h4>R² Score</h4>
+
+<p>Regression</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- FINAL REVISION -->
+
+<!-- ========================= -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="final-revision">
+
+<h2 class="text-center mb-5">
+Final Revision Sheet
+</h2>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h4>Classification Metrics</h4>
+
+<ul>
+
+<li>Accuracy → Overall Correctness</li>
+
+<li>Precision → Correct Positives</li>
+
+<li>Recall → Find All Positives</li>
+
+<li>F1 Score → Balance Precision & Recall</li>
+
+<li>ROC Curve → TPR vs FPR</li>
+
+<li>AUC → Area Under ROC</li>
+
+</ul>
+
+</div>
+
+<div class="col-md-6">
+
+<h4>Regression Metrics</h4>
+
+<ul>
+
+<li>MAE → Average Error</li>
+
+<li>MSE → Squared Error</li>
+
+<li>RMSE → Root Error</li>
+
+<li>R² → Explained Variance</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="text-center">
+
+<h3>
+
+High Bias = Underfitting
+
+</h3>
+
+<h3>
+
+High Variance = Overfitting
+
+</h3>
+
+<h3>
+
+Balanced Model = Best Performance
+
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+
+<!-- JAVASCRIPT -->
+
+<!-- ========================= -->
+
+<script>
+
+function calculateRegression(){
+
+let actual =
+document.getElementById("actualValues")
+.value
+.split(",")
+.map(Number);
+
+let predicted =
+document.getElementById("predictedValues")
+.value
+.split(",")
+.map(Number);
+
+let n = actual.length;
+
+let mae = 0;
+let mse = 0;
+
+for(let i=0;i<n;i++){
+
+let error =
+actual[i] - predicted[i];
+
+mae += Math.abs(error);
+
+mse += error * error;
+
+}
+
+mae = mae / n;
+mse = mse / n;
+
+let rmse =
+Math.sqrt(mse);
+
+document.getElementById(
+"regressionResult"
+).innerHTML =
+
+`
+<h4>Results</h4>
+
+MAE = ${mae.toFixed(2)} <br>
+
+MSE = ${mse.toFixed(2)} <br>
+
+RMSE = ${rmse.toFixed(2)}
+
+`;
+
+}
+
+</script>
+
+<!-- ===================================================== -->
+
+<!-- END OF COMPLETE MODEL EVALUATION WEBSITE -->
+
+<!-- ===================================================== -->
+
+<!-- ========================= -->
+
+<!-- JAVASCRIPT -->
+
+<!-- ========================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+new Chart(
+document.getElementById('rocChart'),
+{
+type:'line',
+
+data:{
+labels:[0,0.2,0.4,0.6,0.8,1],
+datasets:[{
+label:'ROC Curve',
+data:[0,0.4,0.7,0.85,0.95,1],
+borderWidth:4,
+tension:.4
+}]
+},
+
+options:{
+responsive:true
+}
+}
+);
+
+function calculateMetrics(){
+
+let tp=parseFloat(document.getElementById("tp").value)||0;
+let tn=parseFloat(document.getElementById("tn").value)||0;
+let fp=parseFloat(document.getElementById("fp").value)||0;
+let fn=parseFloat(document.getElementById("fn").value)||0;
+
+let accuracy=((tp+tn)/(tp+tn+fp+fn))*100;
+
+let precision=(tp/(tp+fp))*100;
+
+let recall=(tp/(tp+fn))*100;
+
+let f1=(2*precision*recall)/(precision+recall);
+
+document.getElementById("resultBox").innerHTML=
+
+`
+<h4>Results</h4>
+
+Accuracy : ${accuracy.toFixed(2)}% <br>
+
+Precision : ${precision.toFixed(2)}% <br>
+
+Recall : ${recall.toFixed(2)}% <br>
+
+F1 Score : ${f1.toFixed(2)}%
+`;
+
+}
+
+function checkAnswer(element,correct){
+
+if(correct){
+
+element.classList.add("correct");
+
+document.getElementById("quizResult")
+.innerHTML="✅ Correct! Recall is crucial in Cancer Detection.";
+
+}
+else{
+
+element.classList.add("wrong");
+
+document.getElementById("quizResult")
+.innerHTML="❌ Incorrect. Missing a cancer patient is dangerous, so Recall is most important.";
+
+}
+
+}
+
+</script>
+
+<!-- ========================= -->
+
+<!-- JAVASCRIPT -->
+
+<!-- ========================= -->
+
+<script>
+
+function calculateError(){
+
+let actual =
+parseFloat(
+document.getElementById("actual").value
+);
+
+let predicted =
+parseFloat(
+document.getElementById("predicted").value
+);
+
+let error =
+actual - predicted;
+
+document.getElementById("errorResult")
+.innerHTML =
+"Error = " + error;
+
+}
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init({
+duration:1000,
+once:true
+});
+</script>
+
+</body>
+</html>
